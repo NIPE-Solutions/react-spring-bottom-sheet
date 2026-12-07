@@ -497,6 +497,11 @@ for (const [label, workflowName] of [
   ['CI', 'ciWorkflow'],
   ['release', 'releaseWorkflow'],
 ]) {
+  const runnerLine =
+    label === 'CI'
+      ? "    runs-on: ${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}"
+      : '    runs-on: ubuntu-latest'
+
   test(`rejects a suppressing workflow-default shell in ${label}`, () => {
     const workflows = { ciWorkflow, releaseWorkflow }
     workflows[workflowName] = replaceOnce(
@@ -526,9 +531,9 @@ for (const [label, workflowName] of [
       workflows[workflowName] = replaceInJob(
         workflows[workflowName],
         jobName,
-        '    runs-on: ubuntu-latest',
+        runnerLine,
         [
-          '    runs-on: ubuntu-latest',
+          runnerLine,
           '    defaults:',
           '      run:',
           `        shell: ${suppressingShell}`,
@@ -575,8 +580,8 @@ for (const [label, workflowName] of [
       workflows[workflowName] = replaceInJob(
         workflows[workflowName],
         'quality',
-        '    runs-on: ubuntu-latest',
-        ['    runs-on: ubuntu-latest', `    ${setting}`].join('\n'),
+        runnerLine,
+        [runnerLine, `    ${setting}`].join('\n'),
       )
 
       assert.match(
@@ -610,8 +615,8 @@ for (const [label, workflowName] of [
     workflows[workflowName] = replaceInJob(
       workflows[workflowName],
       'quality',
-      '    runs-on: ubuntu-latest',
-      ['    runs-on: ubuntu-latest', '    continue-on-error: false'].join('\n'),
+      runnerLine,
+      [runnerLine, '    continue-on-error: false'].join('\n'),
     )
     workflows[workflowName] = replaceInJob(
       workflows[workflowName],
@@ -664,18 +669,18 @@ for (const [label, workflowName] of [
     )
   })
 
-  test(`requires ${label} readiness jobs to use ubuntu-latest`, () => {
+  test(`requires ${label} readiness jobs to use the configured runner`, () => {
     const workflows = { ciWorkflow, releaseWorkflow }
     workflows[workflowName] = replaceInJob(
       workflows[workflowName],
       'browsers',
-      '    runs-on: ubuntu-latest',
+      runnerLine,
       '    runs-on: macos-latest',
     )
 
     assert.match(
       validateReadinessWorkflows(workflows).join('\n'),
-      new RegExp(`${label} jobs must run on ubuntu-latest: browsers`),
+      new RegExp(`${label} jobs use an unexpected runner: browsers`),
     )
   })
 
@@ -728,8 +733,8 @@ for (const [label, workflowName] of [
       workflows[workflowName] = replaceInJob(
         workflows[workflowName],
         jobName,
-        '    runs-on: ubuntu-latest',
-        ['    runs-on: ubuntu-latest', `    ${setting}`].join('\n'),
+        runnerLine,
+        [runnerLine, `    ${setting}`].join('\n'),
       )
 
       assert.match(
@@ -1035,9 +1040,9 @@ for (const [label, workflowName] of [
     workflows[workflowName] = replaceInJob(
       workflows[workflowName],
       'chromium-touch',
-      '    runs-on: ubuntu-latest',
+      runnerLine,
       [
-        '    runs-on: ubuntu-latest',
+        runnerLine,
         '    strategy:',
         '      matrix:',
         '        shard: [one, two]',

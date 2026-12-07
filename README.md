@@ -111,7 +111,7 @@ its own opacity.
 ## Support
 
 - React 19
-- Node.js 24 LTS for development, CI, and releases
+- Node.js 24 and 26 LTS for development and CI. Releases run on Node.js 24.
 - Current evergreen Chromium, Firefox, and WebKit browsers
 - TypeScript declarations, ESM, and CommonJS package entry points
 

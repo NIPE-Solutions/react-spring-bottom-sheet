@@ -20,18 +20,34 @@ test(
     ],
   },
   async ({ page }) => {
+    const clockStart = new Date('2026-01-01T00:00:00Z')
+    await page.clock.install({ time: clockStart })
     await page.goto('')
     const handle = page.getByText('Drag sheet')
     await expect(page.getByRole('dialog')).toHaveCSS('--rsbs-position', '400px')
     const box = await handle.boundingBox()
     if (!box) throw new Error('Expected the handle to be visible')
 
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-    await page.mouse.down()
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 50)
-    expect(await sheetPosition(page)).toBeLessThan(400)
-    await page.mouse.up()
+    // Measure the flick in browser time, independent of automation round trips.
+    await page.clock.pauseAt(clockStart.getTime() + 60_000)
+    const x = box.x + box.width / 2
+    const y = box.y + box.height / 2
+    const dragAndRelease = async (holdMilliseconds: number) => {
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.clock.runFor(16)
+      await page.mouse.move(x, y - 50)
+      expect(await sheetPosition(page)).toBeLessThan(400)
+      await page.clock.runFor(holdMilliseconds)
+      await page.mouse.up()
+    }
 
+    await dragAndRelease(150)
+    await page.clock.runFor(1_000)
+    await expect(page.getByRole('dialog')).toHaveCSS('--rsbs-position', '400px')
+
+    await dragAndRelease(16)
+    await page.clock.resume()
     await expect(page.getByRole('dialog')).toHaveCSS('--rsbs-position', '160px')
   },
 )
