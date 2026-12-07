@@ -147,6 +147,8 @@ export async function highlightCode(
   const { tokens } = highlighter.codeToTokens(source, {
     lang: language,
     theme: recipeSourceTheme.name,
+    // Repository-owned snippets should render completely even on a busy build worker.
+    tokenizeTimeLimit: 0,
   })
 
   const crlfLineIndexes = new Set<number>()
