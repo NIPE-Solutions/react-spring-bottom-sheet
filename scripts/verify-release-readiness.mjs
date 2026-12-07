@@ -83,8 +83,12 @@ export function validateReadinessWorkflows({ ciWorkflow, releaseWorkflow }) {
     const quality = jobs.get('quality')
     const browsers = jobs.get('browsers')
     const touch = jobs.get('chromium-touch')
-    const nonUbuntuJobs = workflowJobs
-      .filter((job) => job.runsOn !== 'ubuntu-latest')
+    const expectedRunner =
+      label === 'CI'
+        ? "${{ vars.NIPE_OSS_CI_RUNNER || 'ubuntu-latest' }}"
+        : 'ubuntu-latest'
+    const unexpectedRunnerJobs = workflowJobs
+      .filter((job) => job.runsOn !== expectedRunner)
       .map((job) => job.name)
 
     if (workflowJobs.some((job) => job.workflowShell !== '')) {
@@ -93,9 +97,9 @@ export function validateReadinessWorkflows({ ciWorkflow, releaseWorkflow }) {
       )
     }
 
-    if (nonUbuntuJobs.length > 0) {
+    if (unexpectedRunnerJobs.length > 0) {
       errors.push(
-        `${label} jobs must run on ubuntu-latest: ${nonUbuntuJobs.join(', ')}`,
+        `${label} jobs use an unexpected runner: ${unexpectedRunnerJobs.join(', ')}`,
       )
     }
 
