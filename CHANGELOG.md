@@ -1,3 +1,9 @@
+## [5.0.4](https://github.com/NIPE-Solutions/react-spring-bottom-sheet/compare/v5.0.3...v5.0.4) (2026-12-07)
+
+### Changed
+
+- Support Node.js 26 alongside Node.js 24 for installation, development, and CI.
+
 ## [5.0.3](https://github.com/NIPE-Solutions/react-spring-bottom-sheet/compare/v5.0.2...v5.0.3) (2026-11-25)
 
 ### Fixed

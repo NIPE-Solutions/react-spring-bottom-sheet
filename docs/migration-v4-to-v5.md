@@ -9,7 +9,7 @@ entry points, and explicit controlled-state callbacks.
 | Version 4                         | Version 5                                       |
 | --------------------------------- | ----------------------------------------------- |
 | React 16.14–18                    | React 19                                        |
-| Multiple maintained Node versions | Node 24 LTS for development and CI              |
+| Multiple maintained Node versions | Node 24 and 26 LTS for development and CI       |
 | Legacy and evergreen browsers     | Current evergreen Chromium, Firefox, and WebKit |
 
 ## Imports

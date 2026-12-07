@@ -1,6 +1,6 @@
 {
   "name": "@nipe-solutions/react-spring-bottom-sheet",
-  "version": "5.0.3",
+  "version": "5.0.4",
   "description": "Accessible and composable bottom sheets for React",
   "license": "MIT",
   "author": "Cody Olsen",
@@ -41,7 +41,7 @@
     "**/*.css"
   ],
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=24 <25 || >=26 <27"
   },
   "publishConfig": {
     "access": "public",
