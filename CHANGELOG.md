@@ -1,3 +1,9 @@
+## [5.0.5](https://github.com/NIPE-Solutions/react-spring-bottom-sheet/compare/v5.0.4...v5.0.5) (2026-12-09)
+
+### Changed
+
+- Update the Motion spring generator bundled with the sheet to 15.0.0.
+
 ## [5.0.4](https://github.com/NIPE-Solutions/react-spring-bottom-sheet/compare/v5.0.3...v5.0.4) (2026-12-07)
 
 ### Changed

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import {
   decideGestureOwner,
   findScrollableAncestor,
@@ -76,11 +76,14 @@ describe('decideGestureOwner', () => {
 })
 
 describe('findScrollableAncestor', () => {
+  afterEach(() => document.body.replaceChildren())
+
   it('returns the nearest scrollable ancestor within the sheet', () => {
     const sheet = document.createElement('div')
     const outer = document.createElement('div')
     const inner = document.createElement('div')
     const target = document.createElement('button')
+    document.body.append(sheet)
     sheet.append(outer)
     outer.append(inner)
     inner.append(target)
@@ -97,6 +100,8 @@ describe('findScrollableAncestor', () => {
     const outside = document.createElement('div')
     const sheet = document.createElement('div')
     const target = document.createElement('button')
+    outside.style.overflowY = 'auto'
+    document.body.append(outside)
     outside.append(sheet)
     sheet.append(target)
     Object.defineProperties(outside, {
@@ -111,6 +116,7 @@ describe('findScrollableAncestor', () => {
     const sheet = document.createElement('div')
     const clipped = document.createElement('div')
     const target = document.createElement('button')
+    document.body.append(sheet)
     sheet.append(clipped)
     clipped.append(target)
     clipped.style.overflowY = 'hidden'

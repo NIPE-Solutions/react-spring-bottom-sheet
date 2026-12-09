@@ -6,8 +6,8 @@ export interface BuildEvidence {
 }
 
 export const buildEvidence = {
-  version: '5.0.4',
-  moduleGzipBytes: 10658,
+  version: '5.0.5',
+  moduleGzipBytes: 10715,
   browserEngines: ['Chromium', 'Firefox', 'WebKit'],
   reactRange: '^19.0.0',
 } as const satisfies BuildEvidence
