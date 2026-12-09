@@ -1,6 +1,6 @@
 {
   "name": "@nipe-solutions/react-spring-bottom-sheet",
-  "version": "5.0.4",
+  "version": "5.0.5",
   "description": "Accessible and composable bottom sheets for React",
   "license": "MIT",
   "author": "Cody Olsen",
@@ -82,7 +82,7 @@
     "@axe-core/playwright": "^4.13.0",
     "@eslint/js": "^10.0.0",
     "@playwright/test": "^1.62.1",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^24.10.0",
     "@types/react": "^19.2.18",
@@ -91,8 +91,8 @@
     "@typescript-eslint/parser": "^8.69.0",
     "eslint": "^10.0.0",
     "globals": "^17.3.0",
-    "jsdom": "^30.0.1",
-    "motion": "13.4.0",
+    "jsdom": "^31.0.1",
+    "motion": "15.0.0",
     "next": "^16.3.6",
     "postcss": "^8.5.27",
     "postcss-selector-parser": "^7.1.6",
@@ -104,7 +104,7 @@
     "shiki": "^4.4.3",
     "typescript": "^6.0.3",
     "vite": "^8.2.2",
-    "vitest": "^4.1.11",
+    "vitest": "^5.1.2",
     "yaml": "^2.9.0"
   },
   "keywords": [

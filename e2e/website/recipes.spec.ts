@@ -1320,43 +1320,43 @@ test(
     await expect(source).toHaveCSS('white-space', 'pre')
     await expect(source).toHaveCSS('outline-style', 'solid')
 
-    const tokenColors = await dialog
-      .locator('[data-code-token]')
-      .evaluateAll((tokens) => [
-        ...new Set(tokens.map((token) => getComputedStyle(token).color)),
-      ])
-    expect(tokenColors.length).toBeGreaterThanOrEqual(4)
-    const semanticTokenColors = await dialog
-      .locator('[data-code-token]')
-      .evaluateAll((tokens) => {
-        const colorFor = (content: string) =>
-          tokens.find((token) => token.textContent === content)
-            ? getComputedStyle(
-                tokens.find((token) => token.textContent === content)!,
-              ).color
-            : undefined
-        return {
-          keyword: colorFor('import'),
-          string: colorFor("'@library'"),
-        }
-      })
-    expect(semanticTokenColors.keyword).toBeDefined()
-    expect(semanticTokenColors.string).toBeDefined()
-    expect(semanticTokenColors.keyword).not.toBe(semanticTokenColors.string)
+    const tokenColors = await source.evaluate((block) => {
+      const tokens = Array.from(
+        block.querySelectorAll('[data-code-token]'),
+        (token) => ({
+          text: token.textContent,
+          color: getComputedStyle(token).color,
+        }),
+      )
+      return {
+        distinctCount: new Set(tokens.map((token) => token.color)).size,
+        keyword: tokens.find((token) => token.text === 'import')?.color,
+        string: tokens.find((token) => token.text === "'@library'")?.color,
+      }
+    })
+    expect(tokenColors.distinctCount).toBeGreaterThanOrEqual(4)
+    expect(tokenColors.keyword).toBeDefined()
+    expect(tokenColors.string).toBeDefined()
+    expect(tokenColors.keyword).not.toBe(tokenColors.string)
 
     const sourceLines = source.locator('[data-line]')
     const expectedLines = BASIC_RECIPE_SOURCE.split('\n')
     await expect(sourceLines).toHaveCount(expectedLines.length)
     expect(
-      await sourceLines.evaluateAll((lines) =>
-        lines.map((line) => line.getAttribute('data-line')),
+      await source.evaluate((block) =>
+        Array.from(block.querySelectorAll('[data-line]'), (line) =>
+          line.getAttribute('data-line'),
+        ),
       ),
     ).toEqual(expectedLines.map((_, index) => String(index + 1)))
     const lineNumbers = dialog.locator('[data-code-line-numbers] > span')
     await expect(lineNumbers).toHaveCount(expectedLines.length)
     expect(
-      await lineNumbers.evaluateAll((numbers) =>
-        numbers.map((number) => number.textContent),
+      await dialog.evaluate((block) =>
+        Array.from(
+          block.querySelectorAll('[data-code-line-numbers] > span'),
+          (number) => number.textContent,
+        ),
       ),
     ).toEqual(expectedLines.map((_, index) => String(index + 1)))
     expect(
